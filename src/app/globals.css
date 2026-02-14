@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+  }
+ 
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-orange-50 dark:from-slate-950 dark:via-blue-950 dark:to-slate-900;
+    @apply text-slate-900 dark:text-slate-100;
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply bg-white/80 dark:bg-slate-900/80;
+    @apply backdrop-blur-glass;
+    @apply border border-white/20 dark:border-slate-700/50;
+    @apply shadow-glass;
+    @apply rounded-xl;
+  }
+  
+  /* Premium button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-construction-500;
+    @apply text-white font-semibold;
+    @apply px-6 py-3 rounded-lg;
+    @apply shadow-lg hover:shadow-glow;
+    @apply transition-all duration-300;
+    @apply hover:scale-105 hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply glass-card;
+    @apply px-6 py-3 rounded-lg;
+    @apply font-semibold;
+    @apply hover:bg-white/90 dark:hover:bg-slate-800/90;
+    @apply transition-all duration-300;
+  }
+  
+  /* Input with glass effect */
+  .input-glass {
+    @apply glass-card;
+    @apply px-4 py-2.5;
+    @apply w-full;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500;
+    @apply transition-all duration-300;
+  }
+  
+  /* Badge styles */
+  .badge {
+    @apply px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  
+  .badge-tier-1 {
+    @apply badge bg-gradient-to-r from-yellow-400 to-orange-500 text-white;
+  }
+  
+  .badge-tier-2 {
+    @apply badge bg-gradient-to-r from-blue-400 to-cyan-500 text-white;
+  }
+  
+  .badge-tier-3 {
+    @apply badge bg-gradient-to-r from-slate-400 to-slate-600 text-white;
+  }
+  
+  .badge-status-progress {
+    @apply badge bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300;
+  }
+  
+  .badge-status-review {
+    @apply badge bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300;
+  }
+  
+  .badge-status-issued {
+    @apply badge bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300;
+  }
+  
+  /* Stage progress indicator */
+  .stage-indicator {
+    @apply flex items-center gap-2;
+  }
+  
+  .stage-dot {
+    @apply w-3 h-3 rounded-full;
+  }
+  
+  .stage-dot-complete {
+    @apply stage-dot bg-gradient-to-r from-green-400 to-emerald-500;
+  }
+  
+  .stage-dot-active {
+    @apply stage-dot bg-gradient-to-r from-blue-400 to-cyan-500 animate-pulse;
+  }
+  
+  .stage-dot-pending {
+    @apply stage-dot bg-slate-300 dark:bg-slate-700;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-construction-500;
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, #3b82f6, #f97316) 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-100 dark:bg-slate-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-primary-500 to-construction-500 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-primary-600 to-construction-600;
+}
